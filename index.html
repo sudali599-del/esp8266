@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ESP8266 WiFi Car</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body { text-align:center; font-family:Arial; background:#f0f0f0; }
+    button {
+      width:80px; height:80px;
+      font-size:35px;
+      margin:10px;
+      border:none;
+      border-radius:20px;
+      background:#4CAF50;
+      color:white;
+    }
+    .stop { background:red; }
+  </style>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
+
+const firebaseConfig = {
+  databaseURL: "https://esp8266-wifi-car-default-rtdb.firebaseio.com/"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+window.sendCmd = (cmd)=>{
+  set(ref(db,"car/cmd"),cmd);
+};
+
+window.setSpeed = (v)=>{
+  set(ref(db,"car/speed"),Number(v));
+};
+</script>
+</head>
+
+<body>
+<h2>🚗 ESP8266 WiFi Car 🚗</h2>
+
+<!-- 📷 DROIDCAM -->
+<img src="https://YOUR_TUNNEL_URL/video" width="320"><br><br>
+
+<button onpointerdown="sendCmd('forward')" onpointerup="sendCmd('stop')">⬆️</button><br>
+
+<button onpointerdown="sendCmd('left')" onpointerup="sendCmd('stop')">⬅️</button>
+<button class="stop" onclick="sendCmd('stop')">⏹</button>
+<button onpointerdown="sendCmd('right')" onpointerup="sendCmd('stop')">➡️</button><br>
+
+<button onpointerdown="sendCmd('backward')" onpointerup="sendCmd('stop')">🔄</button>
+
+<h3>⚡ Speed</h3>
+<input type="range" min="200" max="1023" value="800"
+       oninput="setSpeed(this.value)">
+</body>
+</html>
